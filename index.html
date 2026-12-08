@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5f1">
+<title>DAILY OUTFIT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f1;color:#292929;font-family:Arial,"Noto Sans KR",sans-serif}
+.app{max-width:520px;margin:auto;padding:24px 18px 50px}
+header{display:flex;justify-content:space-between;color:#777;font-size:12px;letter-spacing:2px}
+h1{font-size:30px;margin:25px 0 5px}
+h2{font-size:19px;margin:28px 0 13px}
+p{color:#777;font-size:13px;line-height:1.6}
+.card{background:white;border-radius:20px;padding:17px;margin-top:13px}
+.weather{background:#e9ece5;border-radius:18px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.temp{font-size:35px;font-weight:bold}
+.weather small{color:#687064}
+.weather-info{text-align:right;font-size:13px;line-height:1.9}
+.outfit-head{display:flex;justify-content:space-between;align-items:center}
+.clothes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+.clothing{background:#f5f4ef;border-radius:14px;text-align:center;padding:8px 4px}
+.clothing svg{width:100%;height:110px}
+.clothing b{display:block;font-size:12px}
+.clothing small{color:#777;font-size:11px}
+.colors{display:flex;gap:9px;margin:12px 0}
+.color{flex:1;text-align:center;font-size:10px;color:#777}
+.swatch{height:35px;border-radius:9px;margin-bottom:5px}
+button{border:0;padding:13px;border-radius:12px;font-weight:bold;cursor:pointer;font-size:13px}
+.nav{display:flex;gap:9px;margin-top:15px}
+.nav button{flex:1;background:#eeeee9}
+.nav .primary,.primary{background:#343b32;color:white}
+button:disabled{opacity:.3}
+.full{width:100%;margin-top:12px;background:#343b32;color:white}
+.range{display:none;border:1px solid #eee;border-radius:14px;margin-top:12px;background:white}
+.range.show{display:block}
+.range div{padding:12px;border-bottom:1px solid #eee;font-size:13px}
+.range strong{display:inline-block;width:90px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;background:white;font-size:14px;margin:7px 0 15px}
+label{font-size:13px;font-weight:bold}
+#survey{position:fixed;inset:0;background:#f7f5f1;z-index:10;overflow-y:auto;padding:25px 18px}
+.survey-inner{max-width:480px;margin:auto}
+.question{background:white;padding:14px;border-radius:14px;margin:12px 0}
+.question label{display:block}
+#survey button{width:100%;margin-top:12px}
+.hidden{display:none!important}
+.note{font-size:11px;color:#999;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div id="survey">
+<div class="survey-inner">
+<header>DAILY OUTFIT <span>WELCOME</span></header>
+<h1>나에게 맞는<br>스타일을 찾아볼까?</h1>
+<p>10가지 질문에 답하면 취향에 맞는 코디를 추천해 줄게!</p>
+
+<form id="surveyForm">
+
+<div class="question">
+<label>1. 나이대는?</label>
+<select name="age" required>
+<option value="">선택하기</option>
+<option>10대 초반</option>
+<option>10대 후반</option>
+<option>20대</option>
+<option>30대</option>
+<option>40대 이상</option>
+</select>
+</div>
+
+<div class="question">
+<label>2. 좋아하는 스타일은?</label>
+<select name="style" required>
+<option value="">선택하기</option>
+<option>캐주얼</option>
+<option>미니멀</option>
+<option>스트릿</option>
+<option>러블리</option>
+<option>스포티</option>
+<option>빈티지</option>
+</select>
+</div>
+
+<div class="question">
+<label>3. 좋아하는 색은?</label>
+<select name="color" required>
+<option value="">선택하기</option>
+<option>블랙</option>
+<option>화이트</option>
+<option>베이지</option>
+<option>그레이</option>
+<option>핑크</option>
+<option>블루</option>
+<option>브라운</option>
+<option>그린</option>
+</select>
+</div>
+
+<div class="question">
+<label>4. 선호하는 색 조합은?</label>
+<select name="combination" required>
+<option value="">선택하기</option>
+<option>무채색 조합</option>
+<option>밝은 색 조합</option>
+<option>따뜻한 색 조합</option>
+<option>포인트 색 조합</option>
+</select>
+</div>
+
+<div class="question">
+<label>5. 좋아하는 상의는?</label>
+<select name="top" required>
+<option value="">선택하기</option>
+<option>맨투맨</option>
+<option>후드티</option>
+<option>니트</option>
+<option>셔츠</option>
+<option>반팔 티셔츠</option>
+</select>
+</div>
+
+<div class="question">
+<label>6. 좋아하는 하의는?</label>
+<select name="bottom" required>
+<option value="">선택하기</option>
+<option>와이드 팬츠</option>
+<option>청바지</option>
+<option>슬랙스</option>
+<option>조거 팬츠</option>
+<option>스커트</option>
+</select>
+</div>
+
+<div class="question">
+<label>7. 좋아하는 겉옷은?</label>
+<select name="outer" required>
+<option value="">선택하기</option>
+<option>가디건</option>
+<option>자켓</option>
+<option>패딩</option>
+<option>코트</option>
+<option>바람막이</option>
+</select>
+</div>
+
+<div class="question">
+<label>8. 주로 어디에 입고 가?</label>
+<select name="place" required>
+<option value="">선택하기</option>
+<option>학교</option>
+<option>친구와 약속</option>
+<option>일상 외출</option>
+<option>여행</option>
+<option>운동</option>
+</select>
+</div>
+
+<div class="question">
+<label>9. 옷을 고를 때 중요한 것은?</label>
+<select name="priority" required>
+<option value="">선택하기</option>
+<option>편안함</option>
+<option>유행</option>
+<option>색상 조합</option>
+<option>깔끔한 디자인</option>
+</select>
+</div>
+
+<div class="question">
+<label>10. 날씨에 얼마나 민감해?</label>
+<select name="sensitivity" required>
+<option value="">선택하기</option>
+<option>추위를 많이 타</option>
+<option>더위를 많이 타</option>
+<option>보통이야</option>
+</select>
+</div>
+
+<button class="primary" type="submit">설문 완료하고 코디 보기 →</button>
+</form>
+<p class="note">설문 답변은 이 기기의 브라우저에 저장돼요. 다시 작성하려면 브라우저 저장 정보를 초기화해야 해요.</p>
+</div>
+</div>
+
+<main class="app">
+<header><b>DAILY OUTFIT</b><span id="date"></span></header>
+<h1>오늘 뭐 입지?</h1>
+<p>오늘의 날씨와 내 취향을 고려한 추천 코디!</p>
+
+<h2>오늘의 날씨</h2>
+<div class="weather">
+<div>
+<small>현재 기온</small>
+<div class="temp" id="temp">--℃</div>
+<small id="weatherDesc">날씨 확인 중</small>
+</div>
+<div class="weather-info">
+<div id="wind">바람 --</div>
+<div id="feels">체감온도 --</div>
+<div id="location">위치 확인 중</div>
+</div>
+</div>
+<p id="weatherStatus">날씨를 불러오고 있어요.</p>
+
+<h2>오늘의 추천 코디</h2>
+<div class="card">
+<div class="outfit-head">
+<b id="lookName">데일리 캐주얼</b>
+<small id="counter">1 / 5</small>
+</div>
+
+<div class="clothes">
+<div class="clothing">
+<div id="topArt"></div>
+<b>상의</b>
+<small id="topName"></small>
+</div>
+<div class="clothing">
+<div id="bottomArt"></div>
+<b>하의</b>
+<small id="bottomName"></small>
+</div>
+<div class="clothing">
+<div id="outerArt"></div>
+<b>겉옷</b>
+<small id="outerName"></small>
+</div>
+</div>
+
+<p id="description"></p>
+<b style="font-size:13px">추천 색상</b>
+<div class="colors" id="colors"></div>
+
+<div class="nav">
+<button id="prev">← 이전 코디</button>
+<button class="primary" id="next">다음 코디 →</button>
+</div>
+</div>
+
+<h2>오늘 기온에 맞는 옷차림</h2>
+<div class="card">
+<b id="todayRange">기온 확인 중</b>
+<p id="todayAdvice">오늘 날씨를 확인하고 있어요.</p>
+<button class="full" id="more">기온별 옷차림 더보기 ＋</button>
+<div class="range" id="rangeList"></div>
+</div>
+
+<p class="note">추천 옷차림은 일반적인 참고용이에요. 바람과 비, 체감온도에 따라 조절해 주세요.</p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const looks=[
+{
+name:"미니멀 데일리",
+top:"무지 맨투맨",bottom:"와이드 팬츠",outer:"심플 자켓",
+desc:"깔끔한 기본 아이템으로 완성하는 미니멀 코디.",
+colors:["#E8DDC9","#343434","#B9A58C"],
+labels:["크림","차콜","베이지"]
+},
+{
+name:"꾸안꾸 캐주얼",
+top:"니트",bottom:"일자 청바지",outer:"가디건",
+desc:"편안하면서 자연스러운 데일리 스타일.",
+colors:["#B9A995","#526579","#C5B9A6"],
+labels:["브라운","데님 블루","오트밀"]
+},
+{
+name:"스포티 룩",
+top:"후드티",bottom:"조거 팬츠",outer:"바람막이",
+desc:"활동하기 편하고 가볍게 입기 좋은 코디.",
+colors:["#B9C3B2","#454B4B","#8C9A8B"],
+labels:["세이지","차콜","카키"]
+},
+{
+name:"트렌디 스트릿",
+top:"그래픽 티셔츠",bottom:"와이드 데님",outer:"셔츠 자켓",
+desc:"넉넉한 실루엣과 포인트 색상을 활용한 코디.",
+colors:["#E8E4DC","#252525","#9A8E80"],
+labels:["아이보리","블랙","토프"]
+},
+{
+name:"러블리 캐주얼",
+top:"니트 가디건",bottom:"롱 스커트",outer:"코트",
+desc:"부드러운 색감으로 완성하는 차분한 코디.",
+colors:["#E7D3D2","#71605C","#C6B6A5"],
+labels:["로즈","브라운","베이지"]
+}
+];
+
+let index=0;
+let temperature=null;
+let profile={};
+
+function shirt(c){
+return `<svg viewBox="0 0 120 120">
+<path d="M38 18 20 29 8 54l18 9 8-14v53h52V49l8 14 18-9-12-25-18-11-12 10H50z"
+fill="${c}" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M46 19q14 23 28 0" fill="none" stroke="#ffffff88" stroke-width="3"/>
+</svg>`;
+}
+
+function pants(c){
+return `<svg viewBox="0 0 120 120">
+<path d="M29 15h62l-5 90H59l-4-52-5 52H24z"
+fill="${c}" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M29 25h62M60 16v28" stroke="#ffffff88" stroke-width="2"/>
+</svg>`;
+}
+
+function jacket(c){
+return `<svg viewBox="0 0 120 120">
+<path d="M39 15 22 26 10 55l17 9 8-14v52h50V50l8 14 17-9-12-29-17-11-11 9H50z"
+fill="${c}" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M60 20v82" stroke="#333" stroke-width="2"/>
+</svg>`;
+}
+
+function render(){
+const o=looks[index];
+
+$("lookName").textContent=o.name;
+$("counter").textContent=(index+1)+" / 5";
+
+$("topArt").innerHTML=shirt(o.colors[0]);
+$("bottomArt").innerHTML=pants(o.colors[1]);
+$("outerArt").innerHTML=jacket(o.colors[2]);
+
+$("topName").textContent=o.top;
+$("bottomName").textContent=o.bottom;
+$("outerName").textContent=o.outer;
+$("description").textContent=o.desc;
+
+$("colors").innerHTML=o.colors.map((c,i)=>
+`<div class="color">
+<div class="swatch" style="background:${c}"></div>
+${o.labels[i]}
+</div>`).join("");
+
+$("prev").disabled=index===0;
+$("next").disabled=index===4;
+}
+
+$("prev").onclick=()=>{
+if(index>0){index--;render()}
+};
+$("next").onclick=()=>{
+if(index<4){index++;render()}
+};
+
+const ranges=[
+["-10℃ 이하","롱패딩, 두꺼운 니트, 기모 바지, 목도리, 장갑"],
+["-9~-5℃","두꺼운 패딩, 니트, 기모 하의"],
+["-4~0℃","패딩, 두꺼운 코트, 니트"],
+["1~5℃","코트, 패딩, 도톰한 맨투맨"],
+["6~10℃","자켓, 트렌치코트, 니트"],
+["11~15℃","가디건, 얇은 자켓, 긴팔"],
+["16~20℃","셔츠, 긴팔 티셔츠, 얇은 가디건"],
+["21~25℃","반팔, 얇은 셔츠, 긴 바지"],
+["26~30℃","반팔, 반바지, 얇은 옷"],
+["30℃ 이상","시원한 반팔, 반바지, 통풍이 잘되는 옷"]
+];
+
+$("rangeList").innerHTML=ranges.map(r=>
+`<div><strong>${r[0]}</strong>${r[1]}</div>`
+).join("");
+
+$("more").onclick=()=>{
+const open=$("rangeList").classList.toggle("show");
+$("more").textContent=open?"기온별 옷차림 접기 −":"기온별 옷차림 더보기 ＋";
+};
+
+function getAdvice(t){
+if(t<=-10)return 0;
+if(t<=-5)return 1;
+if(t<=0)return 2;
+if(t<=5)return 3;
+if(t<=10)return 4;
+if(t<=15)return 5;
+if(t<=20)return 6;
+if(t<=25)return 7;
+if(t<=30)return 8;
+return 9;
+}
+
+function applyProfile(){
+const color=profile.color;
+if(!color)return;
+
+// 좋아하는 색을 첫 번째 추천 코디의 상의 색상에 반영
+const colorMap={
+"블랙":"#343434","화이트":"#F4F1E9",
+"베이지":"#C8B69D","그레이":"#929292",
+"핑크":"#E7BFCB","블루":"#7E9EBB",
+"브라운":"#84634F","그린":"#8B9B82"
+};
+looks.forEach((o,i)=>{
+o.colors=[colorMap[color]||o.colors[0],o.colors[1],o.colors[2]];
+});
+}
+
+$("surveyForm").onsubmit=e=>{
+e.preventDefault();
+const data=new FormData(e.target);
+profile=Object.fromEntries(data.entries());
+try{
+localStorage.setItem("dailyOutfitProfile",JSON.stringify(profile));
+}catch(e){}
+applyProfile();
+$("survey").classList.add("hidden");
+render();
+};
+
+try{
+const saved=localStorage.getItem("dailyOutfitProfile");
+if(saved){
+profile=JSON.parse(saved);
+applyProfile();
+$("survey").classList.add("hidden");
+}
+}catch(e){}
+
+function showWeather(t,wind,feels,code){
+temperature=t;
+$("temp").textContent=Math.round(t)+"℃";
+$("wind").textContent="바람 "+wind+" km/h";
+$("feels").textContent="체감 "+Math.round(feels)+"℃";
+
+const weatherNames={
+0:"맑음",1:"대체로 맑음",2:"구름 조금",3:"흐림",
+45:"안개",48:"안개",51:"이슬비",53:"이슬비",
+55:"이슬비",61:"비",63:"비",65:"강한 비",
+71:"눈",73:"눈",75:"강한 눈",
+80:"소나기",81:"소나기",82:"강한 소나기",
+95:"뇌우"
+};
+
+$("weatherDesc").textContent=weatherNames[code]||"오늘 날씨";
+const r=ranges[getAdvice(t)];
+$("todayRange").textContent=r[0]+" 추천";
+$("todayAdvice").textContent=r[1];
+$("weatherStatus").textContent="현재 위치의 날씨를 확인했어요.";
+}
+
+function getWeather(){
+if(!navigator.geolocation){
+$("weatherStatus").textContent="위치 확인을 지원하지 않는 브라우저예요.";
+return;
+}
+
+$("weatherStatus").textContent="날씨를 확인하고 있어요.";
+
+navigator.geolocation.getCurrentPosition(async pos=>{
+try{
+const lat=pos.coords.latitude;
+const lon=pos.coords.longitude;
+
+const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,wind_speed_10m,weather_code&timezone=auto`;
+
+const response=await fetch(url);
+if(!response.ok)throw Error("weather");
+
+const data=await response.json();
+const c=data.current;
+
+showWeather(
+c.temperature_2m,
+c.wind_speed_10m,
+c.apparent_temperature,
+c.weather_code
+);
+$("location").textContent="현재 위치";
+}catch(e){
+$("weatherStatus").textContent="날씨를 가져오지 못했어요. 인터넷을 확인해 주세요.";
+}
+},()=>{
+$("weatherStatus").textContent="위치 권한을 허용하면 날씨를 확인할 수 있어요.";
+});
+}
+
+$("date").textContent=new Date().toLocaleDateString("ko-KR");
+render();
+getWeather();
+</script>
+</body>
+</html>
